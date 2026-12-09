@@ -1,0 +1,53 @@
+
+import csv
+from datetime import date
+
+# Mission 1: Save student information
+
+name = input("Enter student name: ")
+grade = input("Enter student grade: ")
+
+file = open("grades.csv", "a", newline="", encoding="utf-8")
+writer = csv.writer(file)
+writer.writerow([name, grade])
+file.close()
+
+print("Information saved.")
+
+# Mission 2: Calculate class average
+
+def calculate_average():
+
+    file = open("grades.csv", "r", encoding="utf-8")
+    reader = csv.reader(file)
+
+    total = 0
+    count = 0
+
+    for row in reader:
+        total = total + float(row[1])
+        count = count + 1
+
+    file.close()
+
+    if count > 0:
+        return total / count
+    else:
+        return 0
+
+
+average = calculate_average()
+
+# Mission 3: Save report with date
+
+today = date.today()
+
+file = open("report.txt", "w", encoding="utf-8")
+
+file.write("Class Average: " + str(average) + "\n")
+file.write("Date: " + str(today))
+
+file.close()
+
+print("Average:", average)
+print("Report saved successfully.")
