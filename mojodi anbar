@@ -1,0 +1,60 @@
+
+inventory = {}
+
+while True:
+    print("\n--- مدیریت انبار ---")
+    print("1. ثبت کالا")
+    print("2. ثبت فروش")
+    print("3. گزارش موجودی")
+    print("4. ارزش کل انبار")
+    print("5. خروج")
+
+    choice = input("انتخاب کنید: ")
+
+    if choice == "1":
+        name = input("نام کالا: ")
+        price = int(input("قیمت کالا: "))
+        quantity = int(input("تعداد کالا: "))
+
+        inventory[name] = {
+            "price": price,
+            "quantity": quantity
+        }
+
+        print("کالا ثبت شد.")
+
+    elif choice == "2":
+        name = input("نام کالای فروخته شده: ")
+
+        if name in inventory:
+            amount = int(input("تعداد فروش: "))
+
+            if amount <= inventory[name]["quantity"]:
+                inventory[name]["quantity"] -= amount
+                print("فروش ثبت شد.")
+            else:
+                print("موجودی کافی نیست.")
+        else:
+            print("کالا پیدا نشد.")
+
+    elif choice == "3":
+        for name, info in inventory.items():
+            print("نام کالا:", name)
+            print("قیمت:", info["price"])
+            print("تعداد موجود:", info["quantity"])
+            print("----------------")
+
+    elif choice == "4":
+        total = 0
+
+        for name, info in inventory.items():
+            total = total + (info["price"] * info["quantity"])
+
+        print("ارزش کل انبار:", total)
+
+    elif choice == "5":
+        print("برنامه بسته شد.")
+        break
+
+    else:
+        print("گزینه نامعتبر است.")
