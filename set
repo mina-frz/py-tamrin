@@ -1,8 +1,0 @@
-
-event1 = set(input("شماره دانشجویان رویداد اول را وارد کنید: ").split())
-
-event2 = set(input("شماره دانشجویان رویداد دوم را وارد کنید: ").split())
-
-common = event1 & event2
-
-print("دانشجویان مشترک:", common)
